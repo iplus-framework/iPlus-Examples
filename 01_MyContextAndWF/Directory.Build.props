@@ -1,12 +1,16 @@
 <Project>
+	<!-- Package mode consumes the latest published suite, not the development
+	     version declared by a neighboring iPlus source checkout. -->
+	<PropertyGroup>
+		<IPlusPackageVersion Condition="'$(IPlusPackageVersion)' == ''">5.0.0-preview.5</IPlusPackageVersion>
+		<IPlusMESPackageVersion Condition="'$(IPlusMESPackageVersion)' == ''">5.0.0-preview.5</IPlusMESPackageVersion>
+	</PropertyGroup>
 	<Import Project="..\..\iPlus\Directory.Build.props" Condition="Exists('..\..\iPlus\Directory.Build.props')" />
 	<!-- Standalone mode (iPlus repo not cloned): provide the properties that the
 	     iPlus repo's Directory.Build.props / build/*.props would normally supply.
-	     Keep these in sync with iPlus/build/iPlus.Package.props and
-	     iPlus/build/Avalonia.Version.props when publishing new package versions. -->
+	     Keep these in sync with iPlus/build/Avalonia.Version.props when publishing
+	     new package versions. -->
 	<PropertyGroup Condition="!Exists('..\..\iPlus\Directory.Build.props')">
-		<IPlusPackageVersion Condition="'$(IPlusPackageVersion)' == ''">5.0.0-preview.4</IPlusPackageVersion>
-		<IPlusMESPackageVersion Condition="'$(IPlusMESPackageVersion)' == ''">5.0.0-preview.4</IPlusMESPackageVersion>
 		<IPlusSuitePackageVersion Condition="'$(IPlusSuitePackageVersion)' == ''">$(IPlusPackageVersion)</IPlusSuitePackageVersion>
 		<UseAvaloniaIPlusPackages Condition="'$(UseAvaloniaIPlusPackages)' == ''">True</UseAvaloniaIPlusPackages>
 		<AvaloniaPackagePrefix Condition="'$(UseAvaloniaFork)' != 'True' and '$(UseAvaloniaIPlusPackages)' == 'True'">iPlus.</AvaloniaPackagePrefix>
